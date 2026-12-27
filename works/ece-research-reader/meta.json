@@ -1,0 +1,13 @@
+{
+  "assignment": "dsh",
+  "level": "grad",
+  "type": "html",
+  "title": "幼研智读",
+  "authors": [
+    "黄丽蓉"
+  ],
+  "repo": "https://github.com/rileymiayan-ctrl/ece-research-reader",
+  "date": "2026-12-27",
+  "summary": "面向学前教育文献，整理研究证据与出处，标出仍需人工核对的内容。",
+  "consent": true
+}
