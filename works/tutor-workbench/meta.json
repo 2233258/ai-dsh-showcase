@@ -1,0 +1,13 @@
+{
+  "assignment": "dsh",
+  "level": "grad",
+  "type": "html",
+  "title": "家教工作台",
+  "authors": [
+    "赵如叶"
+  ],
+  "repo": "https://github.com/123z196/tutor-records-plugin",
+  "date": "2026-12-27",
+  "summary": "把上课记录、针对性备课、通勤评估和每周日程放进一个侧栏，按学生本地保存。",
+  "consent": true
+}
