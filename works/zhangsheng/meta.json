@@ -1,0 +1,38 @@
+{
+  "assignment": "creative",
+  "level": "undergrad",
+  "type": "html",
+  "title": "掌声 · 手机操作，先练一遍",
+  "members": [
+    {
+      "name": "叶芯言",
+      "role": "调研、测试、bug修复、主页优化、GitHub仓库管理；闽南语语音教学开发、Q版管家生成开发、PPT流程构思、大模型接入、数据同步开发、产品说明制作"
+    },
+    {
+      "name": "吴宇恒",
+      "role": "支付宝微信语音教学开发、支付宝功能页面优化；学习成果数据分析开发、宣传网页制作"
+    },
+    {
+      "name": "翁子懿",
+      "role": "主页设计、支付宝微信教学页面还原与开发；管家对话设计与开发、PPT人工制作"
+    }
+  ],
+  "repo": "https://github.com/yexinyan2008-rgb/zhangsheng",
+  "date": "2026-12-27",
+  "summary": "为长辈提供微信、支付宝模拟练习和语音引导，还有伴学小管家陪练。",
+  "consent": true,
+  "tags": [
+    "适老化",
+    "手机教学",
+    "微信",
+    "支付宝",
+    "语音引导"
+  ],
+  "links": [
+    {
+      "label": "在线体验",
+      "url": "http://conewsoft.com:4173/"
+    }
+  ],
+  "thumbnail": "assets/thumbnail.jpg"
+}
