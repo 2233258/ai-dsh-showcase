@@ -1,0 +1,13 @@
+{
+  "assignment": "dsh",
+  "level": "grad",
+  "type": "html",
+  "title": "我的专属记事台",
+  "authors": [
+    "温叶茜"
+  ],
+  "repo": "https://github.com/LoeyWen/dsh-obsidian-selection-tools",
+  "date": "2026-12-27",
+  "summary": "把 Obsidian 笔记库与选中文字工具接入 DeepSeek Harness，记录配置、测试、边界与反思。",
+  "consent": true
+}
