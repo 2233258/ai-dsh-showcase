@@ -1,0 +1,13 @@
+{
+  "assignment": "dsh",
+  "level": "grad",
+  "type": "html",
+  "title": "我的文献检索工作台",
+  "authors": [
+    "戴俊杰"
+  ],
+  "repo": "https://github.com/tocoveron/literature-workbench",
+  "date": "2026-12-28",
+  "summary": "把 Zotero 文献库接进对话，检索、精读、写笔记、出引用都在一个界面完成。",
+  "consent": true
+}
