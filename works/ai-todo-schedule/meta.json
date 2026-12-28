@@ -1,0 +1,11 @@
+{
+  "assignment": "dsh",
+  "title": "AI 智能待办日程：会办事的 DSH 插件",
+  "authors": ["李之妍"],
+  "level": "undergrad",
+  "type": "html",
+  "repo": "https://github.com/lilith1006/ai-todo-schedule-6",
+  "date": "2026-12-28",
+  "summary": "用 DSH 自制 AI 待办插件，记录任务、给出建议、循环续期并及时提醒。",
+  "consent": true
+}
