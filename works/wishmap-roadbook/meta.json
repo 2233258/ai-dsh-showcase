@@ -1,0 +1,13 @@
+{
+  "assignment": "dsh",
+  "title": "愿望地图",
+  "authors": [
+    "林彦伶"
+  ],
+  "level": "grad",
+  "type": "html",
+  "repo": "https://github.com/1972565944/dsh-wishmap-plugin",
+  "date": "2026-12-28",
+  "summary": "自然语言改行程、预算联动、打卡与城市手账的 DSH 旅行工作台。",
+  "consent": true
+}
