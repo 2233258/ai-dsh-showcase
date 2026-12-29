@@ -1,0 +1,11 @@
+{
+  "assignment": "dsh",
+  "title": "映序 Studio · AI 短剧工作台",
+  "authors": ["郭俊杰"],
+  "level": "grad",
+  "type": "html",
+  "repo": "https://github.com/qingshui59/dsh-drama-board",
+  "date": "2026-12-29",
+  "summary": "用 DeepSeek Harness 插件把一句梗概拆成分镜，完成角色定妆、配音和竖屏短剧合成。",
+  "consent": true
+}
