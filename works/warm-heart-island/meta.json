@@ -1,0 +1,34 @@
+{
+  "assignment": "creative",
+  "title": "温暖心灵岛",
+  "members": [
+    {
+      "name": "苏佳靖",
+      "role": "内容策划 · 前端设计优化 · PPT"
+    },
+    {
+      "name": "王婧钰",
+      "role": "内容策划 · 前端设计优化"
+    },
+    {
+      "name": "李梓涵",
+      "role": "后端运营 · 前后端对接 · 功能组装"
+    },
+    {
+      "name": "肖钧泽",
+      "role": "体验反馈 · 宣传网页"
+    }
+  ],
+  "level": "undergrad",
+  "type": "html",
+  "repo": "https://github.com/zhuangjian1235/warm-heart-island",
+  "date": "2026-12-29",
+  "summary": "面向大学生、考研党与社恐青年的情绪陪伴小站：多角色树洞、烦恼粉碎机、情绪盲盒、时光邮局与星星树。",
+  "consent": true,
+  "links": [
+    {
+      "label": "在线体验",
+      "url": "https://island-of-warm-hearts-a3lxcktckv9.qoder.zone/"
+    }
+  ]
+}
