@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="author" content="唐丹丹">
+<meta name="description" content="研文精读助手：为研究生论文精读设计的 DeepSeek Harness 技能型插件，包含结构化提炼、术语解释、记忆卡片与人工核对提示。">
+<title>研文精读助手｜我的 DeepSeek Harness</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="hero" id="top">
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-line"></span>课程实践记录 / DEEPSEEK HARNESS</p>
+      <h1><span class="h1-cn">我的</span> <span class="h1-en">DeepSeek Harness</span></h1>
+      <p class="byline">唐丹丹</p>
+      <p class="hero-lead">把研究生论文阅读中“太长、难懂、记不住、没结构”的四个问题，拆成一条可复用、可调用、可核对的精读流程。</p>
+    </div>
+    <aside class="hero-card" aria-label="实践摘要">
+      <p class="hero-card-label">PRACTICE SNAPSHOT</p>
+      <p class="hero-card-quote">“先让流程做整理，再由人做判断。”</p>
+      <dl class="hero-stats">
+        <div><dt>初始文件</dt><dd>09</dd></div>
+        <div><dt>自制插件</dt><dd>01</dd></div>
+        <div><dt>阅读痛点</dt><dd>04</dd></div>
+      </dl>
+    </aside>
+  </div>
+</header>
+
+<div class="nav-wrap">
+  <nav class="shell nav" aria-label="五大板块导航">
+    <span class="nav-id">PAPER READER</span>
+    <a href="#harness" data-nav><span class="nav-n">01</span><span>我的 Harness</span></a>
+    <a href="#config" data-nav><span class="nav-n">02</span><span>配置清单</span></a>
+    <a href="#plugin" data-nav><span class="nav-n">03</span><span>自制插件</span></a>
+    <a href="#use" data-nav><span class="nav-n">04</span><span>一次使用</span></a>
+    <a href="#reflection" data-nav><span class="nav-n">05</span><span>使用体会</span></a>
+  </nav>
+</div>
+
+<main id="main">
+  <div class="shell">
+
+    <!-- 01 -->
+    <section class="section-card" id="harness" aria-labelledby="harness-title">
+      <header class="section-head">
+        <span class="section-no" aria-hidden="true">01</span>
+        <div>
+          <p class="section-kicker">Overview</p>
+          <h2 id="harness-title">我的 DeepSeek Harness</h2>
+        </div>
+        <span class="section-meta">需求 · 用途 · 特色</span>
+      </header>
+
+      <p class="lead">我的工作台以面向研究生论文阅读的<strong>「研文精读助手」</strong>为核心，把长文献拆解为<strong>核心摘要 → 结构化提炼 → 术语解释 → 记忆卡片 → 人工核对提示</strong>，并支持导出 Markdown 笔记到 Obsidian / Notion。</p>
+
+      <h3 class="subhead">个人需求：四个真实停顿</h3>
+      <div class="pain-grid">
+        <article class="pain-card">
+          <span class="pain-num">01</span>
+          <div>
+            <h4>论文太长，抓不住重点</h4>
+            <p>长文献读到最后，仍难说清研究问题、方法和结论。</p>
+          </div>
+        </article>
+        <article class="pain-card">
+          <span class="pain-num">02</span>
+          <div>
+            <h4>专业术语，看不懂</h4>
+            <p>概念一多，阅读就频繁停下来查词。</p>
+          </div>
+        </article>
+        <article class="pain-card">
+          <span class="pain-num">03</span>
+          <div>
+            <h4>看完之后，记不住</h4>
+            <p>缺少可反复自测的复习材料。</p>
+          </div>
+        </article>
+        <article class="pain-card">
+          <span class="pain-num">04</span>
+          <div>
+            <h4>没有结构化笔记</h4>
+            <p>读完没有留下可检索、可复用的结构化输出。</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="signal">
+        <span class="signal-label">主要用途</span>
+        <p>辅助研究生课程论文与科研文献的精读、术语扫盲、记忆复习与结构化笔记沉淀。</p>
+      </div>
+
+      <h3 class="subhead">工作台特色：一条五段式精读路径</h3>
+      <div class="workflow" aria-label="五段式精读流程">
+        <article class="flow-step">
+          <div class="flow-top"><span class="flow-num">STEP 01</span><span class="flow-dot"></span></div>
+          <h4>核心摘要</h4>
+          <p>先用 3–4 句话建立全局，再进入细节。</p>
+        </article>
+        <article class="flow-step">
+          <div class="flow-top"><span class="flow-num">STEP 02</span><span class="flow-dot"></span></div>
+          <h4>结构化提炼</h4>
+          <p>拆成背景与问题、方法、结论、创新点、局限性。</p>
+        </article>
+        <article class="flow-step">
+          <div class="flow-top"><span class="flow-num">STEP 03</span><span class="flow-dot"></span></div>
+          <h4>术语解释</h4>
+          <p>区分原文定义、通俗解释与本文语境含义。</p>
+        </article>
+        <article class="flow-step">
+          <div class="flow-top"><span class="flow-num">STEP 04</span><span class="flow-dot"></span></div>
+          <h4>记忆卡片</h4>
+          <p>生成 3–5 张可自测的问答卡片。</p>
+        </article>
+        <article class="flow-step">
+          <div class="flow-top"><span class="flow-num">STEP 05</span><span class="flow-dot"></span></div>
+          <h4>人工核对提示</h4>
+          <p>提醒回查样本、伦理、结论与原文页码。</p>
+        </article>
+      </div>
+
+      <div class="output-strip">
+        <span class="output-icon" aria-hidden="true">MD</span>
+        <div class="output-copy">
+          <span class="mini-label light">OUTPUT</span>
+          <strong>Markdown 阅读笔记</strong>
+          <p>保留标题、标签、核心摘要、术语表与卡片区，便于保存到 Obsidian / Notion。</p>
+        </div>
+        <code class="cmd">/paper-deep-read</code>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="section-card" id="config" aria-labelledby="config-title">
+      <header class="section-head">
+        <span class="section-no" aria-hidden="true">02</span>
+        <div>
+          <p class="section-kicker">Configuration</p>
+          <h2 id="config-title">我的配置清单</h2>
+        </div>
+        <span class="section-meta">插件 · 技能 · MCP</span>
+      </header>
+
+      <p class="lead">当前配置很轻：1 个自制的技能型插件，加上 4 个系统提供的内置插件；技能与 MCP 暂未单独配置。</p>
+
+      <article class="plugin-card">
+        <div class="plugin-head">
+          <div class="plugin-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/>
+              <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5v-16Z"/>
+              <path d="M7.5 7.5h2M14.5 7.5h2M7.5 10.5h2M14.5 10.5h2"/>
+            </svg>
+          </div>
+          <div class="plugin-title">
+            <div class="badge-row">
+              <span class="badge badge-self">自制</span>
+              <span class="badge">DeepSeek Harness 创造模式制作</span>
+              <span class="badge badge-blue">技能型插件</span>
+            </div>
+            <h3>研文精读助手 <span class="plugin-id">yanwen-paper-reader</span></h3>
+          </div>
+          <span class="status-pill"><i></i>已启用 active</span>
+        </div>
+
+        <div class="plugin-grid">
+          <div><span>调用命令</span><code class="cmd">/paper-deep-read</code></div>
+          <div><span>插件状态</span><strong>已启用 active</strong></div>
+          <div><span>使用情况</span><strong>已用于真实论文测试</strong></div>
+        </div>
+
+        <p class="plugin-desc">面向研究生论文精读，输出五段式结构化内容、术语表、3–5 张记忆卡片、标签和人工核对提示。它在 DeepSeek Harness 的创造模式中制作，并已用于真实论文测试。</p>
+      </article>
+
+      <div class="builtin-block">
+        <div class="block-head">
+          <h3>内置插件</h3>
+          <span class="badge">系统提供</span>
+        </div>
+        <div class="builtin-grid">
+          <div class="builtin-item">
+            <span class="builtin-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/>
+                <path d="M10.2 6.8 6.4 15.7M13.8 6.8l3.8 8.9M7.5 18h9"/>
+              </svg>
+            </span>
+            <div><strong>子智能体</strong><small>把可并行的子任务交给子代理。</small></div>
+          </div>
+          <div class="builtin-item">
+            <span class="builtin-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>
+              </svg>
+            </span>
+            <div><strong>网页搜索与获取</strong><small>检索并获取网页内容。</small></div>
+          </div>
+          <div class="builtin-item">
+            <span class="builtin-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 11a8 8 0 0 0-14.7-4M4 5v4h4M4 13a8 8 0 0 0 14.7 4M20 19v-4h-4"/>
+              </svg>
+            </span>
+            <div><strong>Agent 循环</strong><small>在任务中多轮调用工具。</small></div>
+          </div>
+          <div class="builtin-item">
+            <span class="builtin-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="m7 9 3 3-3 3M13 15h4"/>
+              </svg>
+            </span>
+            <div><strong>终端</strong><small>执行命令行操作。</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="minor-grid">
+        <article class="minor-card">
+          <div class="minor-head"><h3>技能</h3><span class="empty-badge">暂未配置</span></div>
+          <p>研文精读助手本身为技能型插件，通过 <code>/paper-deep-read</code> 直接调用，因此没有另配一项技能。</p>
+        </article>
+        <article class="minor-card">
+          <div class="minor-head"><h3>MCP</h3><span class="empty-badge">暂未配置</span></div>
+          <p>本次作业未单独接入 MCP 服务。整篇 PDF 解析、文献库连接等能力仍在未来的配置计划中。</p>
+        </article>
+      </div>
+
+      <div class="evidence">
+        <h3 class="subhead">插件如何被安装、启用</h3>
+        <p class="fine evidence-intro">安装由创造模式中的工程流程完成。安装结果为 <code>applied</code>，插件状态为 <code>active</code>，无需重启。</p>
+
+        <figure class="figure">
+          <div class="fig-pair">
+            <div class="fig-item">
+              <span class="fig-sub">A · 安装审批</span>
+              <button class="shot" type="button" aria-label="放大查看安装审批截图" data-caption="图 01-A｜生成 9 个文件后，调用 plugin_manager 安装 bundle，界面等待授权。">
+                <img src="assets/install-approval.jpg" alt="DeepSeek Harness 安装插件时等待审批的界面，底部显示 plugin_manager 授权提示。" width="1175" height="1015" decoding="async">
+              </button>
+            </div>
+            <div class="fig-item">
+              <span class="fig-sub">B · 安装成功</span>
+              <button class="shot" type="button" aria-label="放大查看插件安装成功截图" data-caption="图 01-B｜安装成功：安装结果为 applied，插件状态为 active，无需重启。">
+                <img src="assets/install-applied.jpg" alt="插件安装成功的回复截图，显示安装结果为 applied、插件状态为 active 且无需重启。" width="1268" height="700" decoding="async">
+              </button>
+            </div>
+          </div>
+          <figcaption>
+            <span class="fig-label">图 01</span>
+            <p><strong>从安装审批到安装成功。</strong>A：生成 9 个文件后，模型调用 <code>plugin_manager</code> 安装 bundle，界面等待授权。B：安装结果为 <code>applied</code>，插件状态为 <code>active</code>，无需重启。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="figure single">
+          <button class="shot" type="button" aria-label="放大查看插件启用状态截图" data-caption="图 02｜Settings → Plugins 中，研文精读助手已安装，开关处于启用状态。">
+            <img src="assets/plugin-enabled.jpg" alt="插件设置页面截图，研文精读助手的开关处于开启状态。" width="1269" height="300" decoding="async">
+          </button>
+          <figcaption>
+            <span class="fig-label">图 02</span>
+            <p><strong>启用状态。</strong>在 Settings → Plugins 中，研文精读助手显示为已安装，并处于启用状态。</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="section-card" id="plugin" aria-labelledby="plugin-title">
+      <header class="section-head">
+        <span class="section-no" aria-hidden="true">03</span>
+        <div>
+          <p class="section-kicker">Build Log</p>
+          <h2 id="plugin-title">我自己制作的插件</h2>
+        </div>
+        <span class="section-meta">创造 · 测试 · 迭代</span>
+      </header>
+
+      <p class="lead">研文精读助手（<code>yanwen-paper-reader</code>）是我在 DeepSeek Harness 的<strong>创造模式</strong>中制作的第一个插件。它不提供独立工作台，而是一种技能型插件：在对话里输入命令、粘贴论文片段，就能得到一份结构化的 Markdown 笔记。</p>
+
+      <div class="split">
+        <article class="origin-panel">
+          <span class="mini-label">WHY</span>
+          <h3>从四个痛点开始</h3>
+          <p>制作原因很具体：阅读研究生论文时重点难抓、术语多、记不住、缺少结构化输出。</p>
+          <p>它要解决的并不是“替我看完”，而是把长文提炼、术语解释、记忆卡片和结构化笔记这四件事固定下来，让我每次都按同一套动作读论文。</p>
+          <div class="topic-tags" aria-label="四个核心功能">
+            <span class="topic-tag">长文提炼</span>
+            <span class="topic-tag">术语解释</span>
+            <span class="topic-tag">记忆卡片</span>
+            <span class="topic-tag">结构化笔记</span>
+          </div>
+        </article>
+
+        <article class="prompt-panel">
+          <span class="mini-label light">CREATION PROMPT</span>
+          <h3>在创造模式中提出的需求</h3>
+          <ul class="prompt-list">
+            <li><span><strong>长文提炼：</strong>研究背景与问题、研究方法、主要结论、创新点、局限性。</span></li>
+            <li><span><strong>术语解释：</strong>原文定义、通俗解释、本文语境中的含义。</span></li>
+            <li><span><strong>记忆卡片：</strong>3–5 张关键记忆点或问答卡片。</span></li>
+            <li><span><strong>结构化笔记：</strong>Markdown 格式，包含标题、标签、核心摘要、术语表与卡片区，便于保存到 Obsidian / Notion。</span></li>
+            <li><span><strong>诚实原则：</strong>原文未提及的信息必须标注“文中未提及”，不得编造。</span></li>
+          </ul>
+          <p class="honesty-note">这些要求从一开始就把“不编造”写进了插件：没有依据的内容，宁可写“文中未提及”。</p>
+        </article>
+      </div>
+
+      <h3 class="subhead">初始版本：9 个文件，安装后自动启用</h3>
+      <p class="fine">初始生成 9 个文件，包括 <code>package.json</code>、<code>cordis.patch.yml</code>、<code>index.js</code>、<code>skill.md</code>、<code>README.md</code>、locale 文件、示例摘要与图标。安装成功并自动启用；首次真实论文测试能够完整跑通流程。</p>
+
+      <figure class="figure">
+        <button class="shot" type="button" aria-label="放大查看创造模式提需求截图" data-caption="图 03｜创造模式提需求：四个痛点、四类功能与诚实原则写在同一条指令里。">
+          <img src="assets/creation-prompt.jpg" alt="创造模式输入框截图，用户提出制作研文精读助手的四个痛点、功能要求与诚实原则。" width="1155" height="780" decoding="async">
+        </button>
+        <figcaption>
+          <span class="fig-label">图 03</span>
+          <p><strong>创造模式提需求。</strong>四个痛点、四类功能与“不得编造”的诚实原则，一开始就被写进同一条指令。</p>
+        </figcaption>
+      </figure>
+
+      <div class="fact-row" aria-label="初始版本关键状态">
+        <span class="fact">9 个文件</span>
+        <span class="fact">安装结果 applied</span>
+        <span class="fact">状态 active</span>
+        <span class="fact">无需重启</span>
+      </div>
+
+      <h3 class="subhead">首次真实测试：两个问题</h3>
+      <p class="fine">流程跑通不等于交付完成。第一次真实论文测试中，插件能输出完整结构，但有两处直接影响后续使用。</p>
+
+      <div class="issue-grid">
+        <article class="issue-card">
+          <span class="issue-tag">ISSUE 01</span>
+          <h4>术语表第 4 列被截断</h4>
+          <p>术语表采用四列表格，在窄屏下显示不完整；复制到 WPS 后，第 4 列容易被截断或错位。</p>
+        </article>
+        <article class="issue-card">
+          <span class="issue-tag">ISSUE 02</span>
+          <h4>缺少人工核对提醒</h4>
+          <p>输出末尾没有专门的核对清单，容易把一份阅读辅助笔记直接当成可引用的最终材料。</p>
+        </article>
+      </div>
+
+      <figure class="figure">
+        <button class="shot" type="button" aria-label="放大查看首次测试术语表第4列被截断的截图" data-caption="图 04｜首次测试的问题：术语表第 4 列“在本文语境中的含义”在窄屏中被截断，截图中用蓝线标出。">
+          <img src="assets/initial-term-table.jpg" alt="首次测试后的术语表截图，四列表格的第四列在右侧被截断，右侧画有蓝色标记。" width="1095" height="710" decoding="async">
+        </button>
+        <figcaption>
+          <span class="fig-label">图 04</span>
+          <p><strong>术语表第 4 列被截断。</strong>“在本文语境中的含义”一列在窄屏中显示不全，复制到 WPS 后也容易错位。截图中用蓝线标出了问题区域。</p>
+        </figcaption>
+      </figure>
+
+      <h3 class="subhead">调整：从宽表格到嵌套分点</h3>
+      <p class="fine">我没有重做插件，而是在创造模式中继续提出修改要求。AI 更新了 <code>skill.md</code> 与 <code>README.md</code>，并重新加载、启用插件；不需要重新安装。</p>
+
+      <div class="table-scroll">
+        <table class="change-table" aria-label="调整前后对比">
+          <thead>
+            <tr><th>调整点</th><th>修改前</th><th>修改后</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>术语表</td>
+              <td data-label="修改前">四列表格；第 4 列在窄屏和 WPS 中容易被截断 / 错位。</td>
+              <td data-label="修改后">每个术语一条顶层分点，下接“原文定义 / 通俗解释 / 本文语境含义”三个子点。</td>
+            </tr>
+            <tr>
+              <td>结尾</td>
+              <td data-label="修改前">没有统一的人工核对板块。</td>
+              <td data-label="修改后">在“标签”之后新增「人工核对提示」板块。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="figure">
+        <div class="fig-pair">
+          <div class="fig-item">
+            <span class="fig-sub">A · 提出调整需求</span>
+            <button class="shot" type="button" aria-label="放大查看创造模式提出调整需求的截图" data-caption="图 05-A｜在创造模式中提出调整：把术语表改为嵌套分点，并在输出末尾增加人工核对提示。">
+              <img src="assets/update-request.jpg" alt="创造模式对话截图，用户指出术语表第4列在界面和WPS中容易被截断，并请求增加人工核对提示。" width="975" height="790" decoding="async">
+            </button>
+          </div>
+          <div class="fig-item">
+            <span class="fig-sub">B · AI 更新与验证</span>
+            <button class="shot" type="button" aria-label="放大查看AI更新插件过程的截图" data-caption="图 05-B｜AI 更新 skill.md 与 README.md，重新加载并启用插件，不需要重新安装。">
+              <img src="assets/update-result.jpg" alt="AI 回复截图，说明已经更新插件、重新加载并启用，列出术语表与人工核对提示两项调整。" width="975" height="790" decoding="async">
+            </button>
+          </div>
+        </div>
+        <figcaption>
+          <span class="fig-label">图 05</span>
+          <p><strong>调整过程。</strong>A：在创造模式中提出修改要求，明确“第 4 列在界面和 WPS 中容易被截断”。B：AI 更新 <code>skill.md</code> 与 <code>README.md</code>，重新加载、启用插件，不需要重新安装。</p>
+        </figcaption>
+      </figure>
+
+      <h3 class="subhead">重测结果：显示完整，提醒到位</h3>
+      <p class="fine">调整后重新测试，术语表完整显示；笔记末尾出现人工核对提示；输出中没有编造数据。</p>
+
+      <figure class="figure">
+        <button class="shot" type="button" aria-label="放大查看调整后嵌套分点术语表的截图" data-caption="图 06｜调整后：术语表按“术语 + 原文定义 + 通俗解释 + 本文语境含义”嵌套分点显示，窄屏下不再截断。">
+          <img src="assets/terms-list.jpg" alt="调整后的术语表截图，每个术语下面用分点显示原文定义、通俗解释和本文语境中的含义。" width="1055" height="816" decoding="async">
+        </button>
+        <figcaption>
+          <span class="fig-label">图 06</span>
+          <p><strong>调整后的嵌套分点术语表。</strong>每个术语独占一组：术语 → 原文定义 → 通俗解释 → 本文语境中的含义。窄屏下不再出现第 4 列被截断的问题。</p>
+        </figcaption>
+      </figure>
+
+      <div class="after-note">这次调整保留了原来的五段式结构，只改变了两处呈现方式：术语表变“窄”，结尾多了一道“关卡”。</div>
+    </section>
+
+    <!-- 04 -->
+    <section class="section-card" id="use" aria-labelledby="use-title">
+      <header class="section-head">
+        <span class="section-no" aria-hidden="true">04</span>
+        <div>
+          <p class="section-kicker">One Real Run</p>
+          <h2 id="use-title">一次实际使用</h2>
+        </div>
+        <span class="section-meta">片段输入 · 完整流程</span>
+      </header>
+
+      <p class="lead">我选择了一篇幼教领域的研究生论文片段做真实测试。输入只包含题目、摘要及研究方法片段，不是全文；因此本次输出只能覆盖片段信息，不能代替对整篇论文的判断。</p>
+
+      <div class="task-card">
+        <div class="task-head">
+          <div>
+            <span class="mini-label">TASK</span>
+            <h3>《幼儿园美术教育活动中幼儿创造力培养研究》</h3>
+          </div>
+          <span class="task-command"><code class="cmd">/paper-deep-read</code></span>
+        </div>
+        <div class="task-meta">
+          <span><b>使用插件</b>研文精读助手</span>
+          <span><b>输入范围</b>题目、摘要及研究方法片段</span>
+          <span><b>调用命令</b><code>/paper-deep-read</code></span>
+        </div>
+      </div>
+
+      <figure class="figure">
+        <button class="shot" type="button" aria-label="放大查看真实论文首次测试输入截图" data-caption="图 07｜真实论文首次测试输入：在输入框中调用 /paper-deep-read，并粘贴论文题目、摘要和研究方法片段。">
+          <img src="assets/real-input.jpg" alt="DeepSeek Harness 输入框截图，显示 /paper-deep-read 命令和幼儿园美术教育论文的题目、摘要及研究方法片段。" width="1120" height="850" decoding="async">
+        </button>
+        <figcaption>
+          <span class="fig-label">图 07</span>
+          <p><strong>真实论文首次测试输入。</strong>输入框里同时给出命令 <code>/paper-deep-read</code> 与论文题目、摘要、研究方法片段；输入不带全文。</p>
+        </figcaption>
+      </figure>
+
+      <h3 class="subhead">它是怎么发挥作用的</h3>
+      <div class="output-map">
+        <div class="output-node"><span class="out-num">01</span><div><strong>核心摘要</strong><small>先给出整段材料的整体判断。</small></div></div>
+        <div class="output-node"><span class="out-num">02</span><div><strong>结构化提炼</strong><small>研究背景与问题、方法、结论、创新点、局限性。</small></div></div>
+        <div class="output-node"><span class="out-num">03</span><div><strong>术语表</strong><small>每个术语给出原文定义、通俗解释和本文语境含义。</small></div></div>
+        <div class="output-node"><span class="out-num">04</span><div><strong>5 张记忆卡片</strong><small>把研究缺口、样本、方法、发现和原因做成问答。</small></div></div>
+        <div class="output-node"><span class="out-num">05</span><div><strong>标签</strong><small>便于归类和后续检索。</small></div></div>
+        <div class="output-node"><span class="out-num">06</span><div><strong>人工核对提示</strong><small>把引用前必须回查的项目列在末尾。</small></div></div>
+      </div>
+
+      <p class="term-line"><strong>术语表覆盖：</strong>幼儿创造力、美术教育活动、非实际参与人、低结构式访谈、作品分析法。</p>
+
+      <h3 class="subhead">最终结果</h3>
+      <div class="result-grid">
+        <article class="result-card">
+          <h4>研究缺口</h4>
+          <p>已有研究多关注创造力培养在美术教育活动中的作用、应用、案例设计、活动组织和实施；对当前教育实施现状、幼儿园美术教育中创造性培养的研究相对较少。</p>
+        </article>
+        <article class="result-card">
+          <h4>样本</h4>
+          <p>长沙市岳麓区 4 所幼儿园，25 个美术教育活动案例。</p>
+        </article>
+        <article class="result-card">
+          <h4>三类研究方法</h4>
+          <p>观察法、访谈法（低结构式访谈）、作品分析法；并结合听课实录分析。</p>
+        </article>
+        <article class="result-card">
+          <h4>主要发现</h4>
+          <p>活动目标完整明确，但领域特征不突出、不重视发展创造力；内容贴近幼儿生活但缺乏新意；材料准备单一；活动过程完整，但情境创设不足、教师指导缺乏启发性、评价主体单一并忽略幼儿的创造性。</p>
+        </article>
+        <article class="result-card">
+          <h4>原因与建议</h4>
+          <p>教师对目标把握不准确，教学存在“吃老本走老路”的情况，指导水平有待提高，评价观念有待更新；建议更新观念、丰富材料、改进指导并采用多元评价。</p>
+        </article>
+        <article class="result-card unprovided">
+          <h4>未提供的信息</h4>
+          <p>创新点、局限性等标为“文中未提及”。“文中未提及”只表示所给片段中没有，不代表整篇论文没有该项内容。</p>
+        </article>
+      </div>
+      <p class="scope-note">以上内容来自一次片段式测试，作用是证明插件能把阅读过程结构化，而不是给论文下最终结论。</p>
+
+      <div class="check-panel">
+        <div class="check-head">
+          <span class="mini-label">HUMAN CHECK</span>
+          <h4>需要人工检查的地方</h4>
+        </div>
+        <ol class="check-list">
+          <li><strong>数字：</strong>核对样本量、案例数、访谈人数 / 场次，确保与原文正文、表格和附录一致。</li>
+          <li><strong>研究伦理：</strong>核对访谈授权（知情同意、伦理审批等）、受访者匿名化 / 编号、引用许可与引文信息。</li>
+          <li><strong>结论：</strong>核对主要结论是否与原文一致，不把相关性写成因果，也不把作者未支持的观点写成定论。</li>
+          <li><strong>引用：</strong>正式引用前回查原文数据表、统计结果和页码；这份笔记只作阅读辅助，不能替代原文。</li>
+        </ol>
+        <p class="check-note"><strong>边界提醒：</strong>仅凭本次片段输入，无法确认伦理审批、知情同意和匿名化的实际完成情况；不能从片段推断这些程序是否具备，需回原文或研究材料核对。</p>
+      </div>
+
+      <figure class="figure">
+        <button class="shot" type="button" aria-label="放大查看调整后新增的人工核对提示截图" data-caption="图 08｜调整后重测输出末尾新增“人工核对提示”，覆盖样本量、访谈授权、结论一致性与正式引用前回查页码。">
+          <img src="assets/checklist.jpg" alt="调整后论文重测输出的末尾，标签之后新增人工核对提示，列出样本量、访谈授权、结论一致性和正式引用前回查页码等提醒。" width="1050" height="805" decoding="async">
+        </button>
+        <figcaption>
+          <span class="fig-label">图 08</span>
+          <p><strong>新增的人工核对提示。</strong>调整后重测，笔记末尾在“标签”之后出现这段提醒，覆盖样本量、访谈授权、结论一致性与正式引用前回查页码。</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- 05 -->
+    <section class="section-card" id="reflection" aria-labelledby="reflection-title">
+      <header class="section-head">
+        <span class="section-no" aria-hidden="true">05</span>
+        <div>
+          <p class="section-kicker">Reflection</p>
+          <h2 id="reflection-title">使用体会</h2>
+        </div>
+        <span class="section-meta">有效 · 不足 · 下一步</span>
+      </header>
+
+      <div class="formula-card">
+        <div class="formula-top"><span class="mini-label">WHAT WORKED</span><span class="formula-badge">最有帮助的配置</span></div>
+        <p class="formula-line"><span class="term">结构化提炼</span> <span class="plus">+</span> <span class="term">嵌套分点术语表</span> <span class="plus">+</span> <span class="term">记忆卡片</span> <span class="plus">+</span> <span class="term">人工核对提示</span></p>
+        <p>这套组合适合课程论文精读和复习：提炼帮助理解，术语表降低门槛，卡片用于回忆，核对提示把结论重新拉回原文。</p>
+      </div>
+
+      <h3 class="subhead">目前不足</h3>
+      <div class="limit-grid">
+        <article class="limit-card">
+          <span class="limit-num">LIMIT 01</span>
+          <h4>输入范围</h4>
+          <p>只输入摘要片段时，只能输出片段信息；创新点、局限性等会如实标为“文中未提及”。</p>
+        </article>
+        <article class="limit-card">
+          <span class="limit-num">LIMIT 02</span>
+          <h4>能力范围</h4>
+          <p>长 PDF 全文解析、多篇文献对比、自动引用管理暂未配置。</p>
+        </article>
+        <article class="limit-card">
+          <span class="limit-num">LIMIT 03</span>
+          <h4>版式范围</h4>
+          <p>复制到 WPS 后，最终版式仍需人工微调。</p>
+        </article>
+      </div>
+
+      <h3 class="subhead">未来改进方向</h3>
+      <div class="future-grid">
+        <div class="future-item">
+          <span class="future-no">01</span>
+          <p><strong>补输入。</strong>接入 PDF 解析 / 文献库 MCP，支持整篇长文分块提炼。</p>
+        </div>
+        <div class="future-item">
+          <span class="future-no">02</span>
+          <p><strong>补比较。</strong>增加多论文对比表和自动生成参考文献格式。</p>
+        </div>
+        <div class="future-item">
+          <span class="future-no">03</span>
+          <p><strong>补复习。</strong>增加复习提醒，或支持 Anki / Obsidian 自动化导出。</p>
+        </div>
+        <div class="future-item">
+          <span class="future-no">04</span>
+          <p><strong>补语言。</strong>为英文文献补充中英对照的术语解释。</p>
+        </div>
+      </div>
+
+      <blockquote class="closing">
+        <p>这次实践最大的收获，不是让 AI 替我读完论文，而是把重复的整理交给流程，把判断与核对留给自己。</p>
+        <footer>唐丹丹</footer>
+      </blockquote>
+    </section>
+
+  </div>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p><strong>研文精读助手</strong><br>唐丹丹</p>
+      <p>静态展示页 · 图片与样式使用相对路径</p>
+    </div>
+  </footer>
+</main>
+
+<dialog class="lightbox" id="lightbox" aria-label="截图放大预览">
+  <div class="lightbox-box">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭放大预览">×</button>
+    <img id="lightbox-img" alt="" >
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </div>
+</dialog>
+
+<script src="assets/main.js"></script>
+</body>
+</html>

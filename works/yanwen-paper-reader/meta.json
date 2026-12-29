@@ -1,0 +1,13 @@
+{
+  "assignment": "dsh",
+  "level": "grad",
+  "type": "html",
+  "title": "研文精读助手",
+  "authors": [
+    "唐丹丹"
+  ],
+  "repo": "https://github.com/dd10888/yanwen-paper-reader",
+  "date": "2026-12-29",
+  "summary": "在对话中精读论文，输出结构化提炼、术语解释、记忆卡片与可保存的 Markdown 笔记。",
+  "consent": true
+}
