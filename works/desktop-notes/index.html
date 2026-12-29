@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>打造我的 AI 学习工作台 · 李晓媛</title>
+<style>
+  :root{
+    --paper:#eef6ff; --paper2:#dcecfb; --card:#ffffff;
+    --ink:#274060; --ink-soft:#64809c; --line:#cfe2f5;
+    --accent:#5aa7e8; --accent-deep:#2f7fc4; --accent-soft:#dcecfb;
+    --pink:#f4a8c0; --green:#7fc9a8; --yellow:#ffd98a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);line-height:1.8;background:var(--paper);
+    background-image:radial-gradient(circle at 12% 8%,rgba(90,167,232,.10),transparent 42%),radial-gradient(circle at 92% 78%,rgba(244,168,192,.10),transparent 45%);}
+  .container{max-width:980px;margin:0 auto;padding:0 22px;}
+  .section{padding:60px 0;}
+  h2.sec{font-size:30px;text-align:center;margin-bottom:10px;letter-spacing:1px;color:var(--accent-deep);font-weight:800;}
+  h2.sec::before{content:"🐾";display:block;font-size:20px;margin-bottom:6px;}
+  .sub{text-align:center;color:var(--ink-soft);font-size:15px;margin-bottom:38px;}
+  .mono{font-family:Consolas,Menlo,monospace;}
+
+  /* 顶部导航 */
+  nav{position:sticky;top:0;z-index:100;background:rgba(238,246,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .nav-inner{display:flex;justify-content:space-between;align-items:center;height:60px;}
+  .logo{font-weight:800;font-size:17px;display:flex;align-items:center;gap:8px;color:var(--accent-deep);}
+  .logo .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
+  .nav-links{display:flex;gap:22px;font-size:14px;}
+  .nav-links a{color:var(--ink);text-decoration:none;padding:4px 2px;border-bottom:2px solid transparent;}
+  .nav-links a:hover{color:var(--accent-deep);border-bottom-color:var(--accent);}
+
+  /* 首屏 */
+  .hero{background:linear-gradient(160deg,#d8ecff,#b9dcfa 55%,#9ccbf3);color:#23405f;padding:96px 0 100px;position:relative;overflow:hidden;}
+  .hero::before{content:"☁️";position:absolute;top:26px;left:6%;font-size:46px;opacity:.55;animation:floaty 6s ease-in-out infinite;}
+  .hero::after{content:"🐾";position:absolute;right:8%;bottom:30px;font-size:40px;opacity:.4;transform:rotate(-18deg);animation:floaty 7s ease-in-out infinite reverse;}
+  .hero h1{font-size:40px;margin-bottom:16px;letter-spacing:2px;font-weight:900;color:#1f5f99;}
+  .hero .meta{font-size:15px;opacity:.92;margin-bottom:18px;color:#35608a;}
+  .hero p{font-size:17px;max-width:660px;color:#2c4d70;}
+  .hero .tags{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;}
+  .hero .tags span{background:rgba(255,255,255,.6);border:1px dashed var(--accent);color:#2f7fc4;padding:6px 16px;border-radius:20px;font-size:13px;}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-18deg);}50%{transform:translateY(-12px) rotate(-12deg);}}
+
+  /* 卡片通用 */
+  .card{background:var(--card);border-radius:22px;padding:28px;box-shadow:0 8px 24px rgba(60,120,190,.12);border:1px solid var(--line);margin-bottom:18px;position:relative;}
+  .card::before{content:"";position:absolute;top:16px;left:-1px;width:5px;height:28px;background:linear-gradient(var(--accent),var(--pink));border-radius:0 5px 5px 0;}
+  .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;}
+
+  /* 配置清单表 */
+  table{width:100%;border-collapse:collapse;font-size:15px;}
+  th,td{padding:13px 14px;border-bottom:1px solid var(--paper2);text-align:left;vertical-align:top;}
+  th{background:var(--accent-soft);color:var(--accent-deep);font-weight:700;}
+  tr:nth-child(even) td{background:#f5faff;}
+  .tag-self{color:#fff;background:linear-gradient(135deg,#5aa7e8,#7c6cf0);padding:2px 10px;border-radius:12px;font-size:12px;white-space:nowrap;}
+  .tag-mkt{color:#fff;background:#7fc9a8;padding:2px 10px;border-radius:12px;font-size:12px;white-space:nowrap;}
+  .tag-mcp{color:#fff;background:#f0a8b8;padding:2px 10px;border-radius:12px;font-size:12px;white-space:nowrap;}
+  .tag-none{color:#a9bfd2;}
+  td .name{font-weight:700;color:var(--accent-deep);}
+
+  /* 自制插件时间线 */
+  .timeline{border-left:2px dashed var(--accent);padding-left:22px;}
+  .timeline li{margin-bottom:20px;list-style:none;position:relative;}
+  .timeline li::before{content:"🐾";position:absolute;left:-30px;top:6px;font-size:13px;background:var(--paper);padding:1px 2px;border-radius:50%;}
+  .timeline h4{font-size:17px;margin-bottom:5px;color:var(--accent-deep);}
+  .timeline p{color:var(--ink);font-size:14.5px;}
+
+  /* 功能清单 */
+  .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px;}
+  .feat div{background:#f0f8ff;border-radius:14px;padding:13px 15px;font-size:14.5px;color:#33597e;border-left:3px solid var(--accent);}
+  .feat div:nth-child(3n){border-left-color:var(--pink);}
+  .feat div:nth-child(3n+1){border-left-color:var(--green);}
+
+  /* 实际使用步骤 */
+  .step{display:flex;gap:14px;margin-bottom:15px;}
+  .step .n{flex:0 0 32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#7c6cf0);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 3px 8px rgba(90,167,232,.35);}
+  .step .t{flex:1;}
+
+  /* 体会 */
+  .feel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;}
+  .feel-card{background:var(--card);border-radius:22px;padding:26px;box-shadow:0 8px 24px rgba(60,120,190,.12);border:1px solid var(--line);}
+  .feel-card h3{font-size:17px;margin-bottom:8px;color:var(--accent-deep);}
+  .feel-card p{color:var(--ink);font-size:14.5px;}
+
+  /* 截图 */
+  .shots{margin-top:16px;display:grid;gap:18px;}
+  .shots figure{margin:0;}
+  .shots img{width:100%;border-radius:16px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(60,120,190,.16);display:block;}
+  .shots figcaption{font-size:13.5px;color:var(--ink-soft);margin-top:8px;text-align:center;}
+
+  footer{text-align:center;color:var(--ink-soft);font-size:13px;padding:34px 0;}
+  @media(max-width:720px){.hero h1{font-size:29px;}.nav-links{display:none;}.hero{padding:70px 0 76px;}.hero::before{font-size:34px;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <div class="logo"><span class="dot"></span>我的 DeepSeek Harness</div>
+    <div class="nav-links">
+      <a href="#about">我的Harness</a>
+      <a href="#config">配置清单</a>
+      <a href="#plugin">自制插件</a>
+      <a href="#use">实际使用</a>
+      <a href="#feel">使用体会</a>
+    </div>
+  </div>
+</nav>
+
+<!-- 1. 我的 DeepSeek Harness -->
+<header class="hero" id="about">
+  <div class="container">
+    <h1>打造我的 AI 学习工作台</h1>
+    <div class="meta">姓名：李晓媛 ｜ 课程作业作品</div>
+    <p>我是一名在校大学生，日常用 DeepSeek Harness 辅助课业学习、整理思路并开发自己的小工具。我的定位是「轻量、好用、可定制」：不追求插件数量，只保留真正用得上的能力，把 AI 变成记想法、做打卡、写作业时随叫随到的搭档。</p>
+    <div class="tags">
+      <span>学生学习场景</span><span>轻量个性化配置</span><span>创造模式自制插件</span><span>待办记录与打卡</span>
+    </div>
+  </div>
+</header>
+
+<!-- 2. 配置清单 -->
+<section class="section" id="config">
+  <div class="container">
+    <h2 class="sec">我的配置清单</h2>
+    <p class="sub">实际安装与使用的插件、技能与 MCP，未配置类别如实标注，不为凑数量安装</p>
+    <div class="card">
+      <table>
+        <thead><tr><th>类别</th><th>名称</th><th>来源 / 制作方式</th><th>用途与使用情况</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>插件</td>
+            <td><span class="name">@local/novel-quote</span> <span class="tag-self">自制 · 创造模式</span></td>
+            <td>本地开发（@local），由我在创造模式中描述需求、对话迭代制作</td>
+            <td>桌面便签与桌宠待办：记录想法、清单、英语单词打卡，设截止提醒；日常使用中</td>
+          </tr>
+          <tr>
+            <td>插件</td>
+            <td><span class="name">@memef1f1y/dsh-plugin-tts</span> <span class="tag-mkt">社区市场</span></td>
+            <td>dsh-market 社区安装，v0.6.7</td>
+            <td>用免费 Edge TTS（或自配 RVC 音色）朗读 AI 回复，长文自适应分块渐进播放；听朗读时使用</td>
+          </tr>
+          <tr>
+            <td>插件</td>
+            <td><span class="name">dsh-context</span> <span class="tag-mkt">社区市场</span></td>
+            <td>dsh-market 社区安装，v0.87.1</td>
+            <td>Context 仪表盘：查看上下文分类组成、内容详情、演进趋势、压缩/注入事件与统计，管理上下文全生命周期</td>
+          </tr>
+          <tr>
+            <td>插件</td>
+            <td><span class="name">dsh-vision-router</span> <span class="tag-mkt">社区市场</span></td>
+            <td>dsh-market 社区安装，v3.6.2</td>
+            <td>为纯文本模型接入视觉链路与像素级工具，读图 / 看截图时使用</td>
+          </tr>
+          <tr>
+            <td>MCP</td>
+            <td><span class="name">dsh-windows-mcp</span> <span class="tag-mcp">MCP</span></td>
+            <td>通过官方 MCP 客户端桥接层接入 Windows-MCP 桌面自动化服务器，v0.2.15</td>
+            <td>注册截屏、UI 树快照、鼠标键盘输入、剪贴板、进程与注册表等 mcp__windows__* 工具供模型调用</td>
+          </tr>
+          <tr>
+            <td>技能 Skill</td>
+            <td><span class="name">campus-assistant</span> <span class="tag-self">本地技能</span></td>
+            <td>本地技能目录（~/.dsh/skills/campus-assistant）</td>
+            <td>校园信息处理：课表截图、长通知、绩点、待办、导出表格、文本转语音朗读；按需使用</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 我自己制作的插件 -->
+<section class="section" id="plugin" style="background:#fff;">
+  <div class="container">
+    <h2 class="sec">我自己制作的插件</h2>
+    <p class="sub">重点介绍：@local/novel-quote · 桌面便签与桌宠待办</p>
+    <div class="card">
+      <h3 style="margin-bottom:14px;font-size:20px;">novel-quote · 可定制的桌面便签 / 打卡 / 桌宠</h3>
+      <div class="timeline">
+        <li>
+          <h4>名称与用途</h4>
+          <p>名称 novel-quote（本地开发插件）。用途：在 Harness Web UI 的桌面侧管理个人便签，支持随手记录想法、列未完成事项、做英语单词连续打卡，并能在收起到角落变成桌宠陪伴。</p>
+        </li>
+        <li>
+          <h4>制作原因</h4>
+          <p>平时想法和待办容易散落在聊天记录里，复习单词也缺少连续打卡的记录。希望有一个本地可控、外观能按自己喜好装扮的便签工具，不用在多个 App 之间来回切换。</p>
+        </li>
+        <li>
+          <h4>向 AI 提出的需求（创造模式）</h4>
+          <p>我在创造模式中分四段向 AI 提出需求：</p>
+          <p><b>① 小说语录便签：</b>创建一个带左侧边栏入口、显示在桌面上的插件，每隔 5 小时自动显示一条小说经典语录，语录放在便签框样式的框内；语录除经典文学小说外，再加入言情小说、原耽小说经典语录，数量要多；便签框样式每天轮换、风格不单调，边框风格丰富多样，可加入小动物或小说相关图片装饰。</p>
+          <p><b>② 便签记录功能：</b>可选择便签大小（小/中/大号），支持便利贴（文字）、清单、打卡三种类型（打卡仅中、大号）；字体、字号、字体颜色、便签颜色、便签背景均可设置，可用自己喜欢的图片作背景并免费无限次更换；完成一项可打 ✅ 或划线标记；多个便签可同时摆放在桌面；任务可加 deadline，临近时间提醒；收起后变成桌宠待在角落，可拖拽、贴边自动吸附收纳，完成过的任务进入历史方便回看。</p>
+          <p><b>③ 桌宠形象与动画：</b>桌宠用提供的照片做成立体形象（也可参考网上「呆猫八条」立体风格），替换原来的鲸鱼娘；呆猫和狐狸形象要有呼吸效果，待机时呼吸动画，随机自动切换挥手、眨眼、打哈欠等小动作，动作自然不僵硬；创建便签 / 打卡 / 清单时，桌宠显示在便签上方。</p>
+        </li>
+        <li>
+          <h4>功能</h4>
+          <div class="feat">
+            <div>三种记录类型：文字便利贴 / 清单 / 打卡</div>
+            <div>打卡显示连续天数、总次数与最近 14 天</div>
+            <div>便签大小：小 / 中 / 大号</div>
+            <div>字体、字号、字色、便签颜色可自定义</div>
+            <div>可用喜欢的图片作背景，免费无限更换</div>
+            <div>完成项打勾 ✅ 或划线标记</div>
+            <div>多便签同时摆在桌面</div>
+            <div>任务加 deadline，临近提醒</div>
+            <div>收起为呆猫 / 狐狸等 16 款桌宠，拖拽贴边吸附</div>
+            <div>已完成任务进入历史记录，便于回看</div>
+          </div>
+        </li>
+        <li>
+          <h4>测试中发现的问题与调整过程</h4>
+          <p>第一版先做了纯文字便签，测试发现清单和打卡两种场景用不了，于是对话中补加类型切换；接着发现固定颜色太单调，陆续加入字体、字号、字色与背景图设置；最初没有提醒和历史，做完的任务一关掉就找不到，因此增加 deadline 提醒与完成历史；最后按需求把收起形态做成可拖拽、贴边吸附的桌宠，并在多轮反馈中调整了尺寸与显示清晰度。</p>
+        </li>
+        <li>
+          <h4>功能截图</h4>
+          <div class="shots">
+          <figure><img src="assets/screenshot-1.jpg" alt="桌面便签主界面：便利贴/清单/打卡三种类型，收起为桌宠"><figcaption>① 主界面：便利贴 / 清单 / 打卡三种类型，右下角为收起后的桌宠，底部有「今日一句」</figcaption></figure>
+          <figure><img src="assets/screenshot-2.jpg" alt="设置页：字体字号尺寸颜色与桌宠形象选择"><figcaption>② 设置页：字体、字号、尺寸、字体颜色、便签颜色可自定义，桌宠形象可切换，截止前 1 小时提醒</figcaption></figure>
+          <figure><img src="assets/screenshot-3.jpg" alt="桌面同时摆放清单、打卡、便利贴三类便签"><figcaption>③ 桌面同时摆放清单、打卡、便利贴三张便签，打卡显示连续天数，可添加截止时间</figcaption></figure>
+        </div>
+        </li>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 一次实际使用 -->
+<section class="section" id="use">
+  <div class="container">
+    <h2 class="sec">一次实际使用</h2>
+    <p class="sub">具体任务：用 novel-quote 记录想法与待办，并做英语单词打卡</p>
+    <div class="card">
+      <div class="step"><div class="n">1</div><div class="t"><b>任务：</b>把平时冒出来的想法和未完成的事情记下来，同时用打卡模式连续背英语单词。</div></div>
+      <div class="step"><div class="n">2</div><div class="t"><b>使用了什么：</b>自制插件 novel-quote 的「文字便利贴」记录想法、「清单」列未完成事项、「打卡」模式做单词打卡；dsh-context 用于查看上下文是否被压缩；其余插件未在本次任务中启用。</div></div>
+      <div class="step"><div class="n">3</div><div class="t"><b>如何发挥作用：</b>想法随手写在便签上不会丢失；待办清单逐项打勾，做完一项划掉一项；打卡模式按天连续记录单词背诵进度；便签可设截止提醒，临近会提示，收起来后以桌宠形式待在角落不挡视线。</div></div>
+      <div class="step"><div class="n">4</div><div class="t"><b>结果与人工检查点：</b>得到一张长期挂在桌面的记录与打卡面板，想法、待办、单词进度都在一处。人工检查：打卡天数和已完成历史需要自己回看核对；背景图与配色按个人喜好调整后确认显示正常；插件里的提醒是否准时弹出需自行验证一遍。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 使用体会 -->
+<section class="section" id="feel" style="background:#fff;">
+  <div class="container">
+    <h2 class="sec">使用体会</h2>
+    <p class="sub">最有帮助的配置、目前不足与未来改进方向</p>
+    <div class="feel-grid">
+      <div class="feel-card">
+        <h3>✅ 最有帮助</h3>
+        <p>创造模式让不会写代码的我也能做出贴合自己习惯的 novel-quote；多便签 + 打卡 + 桌宠把「记想法、列待办、背单词」合到一起，比来回切换 App 顺手。社区的 tts、context 插件补齐了听朗读和查看上下文的需求。</p>
+      </div>
+      <div class="feel-card">
+        <h3>⚠️ 目前不足</h3>
+        <p>自制插件功能还比较单一，便签数据只保存在本机浏览器，换设备或清除站点数据会丢失；多插件之间没有联动；提醒在长时间挂起时是否准时弹出还需观察。AI 给出的内容仍需人工核对。</p>
+      </div>
+      <div class="feel-card">
+        <h3>🚀 改进方向</h3>
+        <p>后续计划给 novel-quote 加数据导出 / 备份与多端同步；让便签与 tts、MCP 联动，使 Harness 从「对话助手」逐步变成一个可联动的个人学习工作台。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>李晓媛 · 我的 DeepSeek Harness · 课程作业作品（本页不含 API Key、密码等敏感信息）</footer>
+</body>
+</html>

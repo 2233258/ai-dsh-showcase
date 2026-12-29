@@ -1,0 +1,13 @@
+{
+  "assignment": "dsh",
+  "title": "打造我的 AI 学习工作台",
+  "authors": [
+    "李晓媛"
+  ],
+  "level": "undergrad",
+  "type": "html",
+  "repo": "https://github.com/lixiaoyuan336/dsh-desktop-notes",
+  "date": "2026-12-28",
+  "summary": "自制桌面便签插件，记录想法、待办与单词打卡。",
+  "consent": true
+}
