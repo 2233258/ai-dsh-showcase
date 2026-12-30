@@ -21,6 +21,7 @@
   ],
   "level": "undergrad",
   "type": "html",
+  "thumbnail": "cover.jpg",
   "repo": "https://github.com/2233258/Today-Eat",
   "date": "2026-12-30",
   "summary": "Foodmate 是懂你的暖心饮食助手：按体质、慢病与节气，依托权威知识库推荐食谱，支持 AI 答疑与饮食记录复盘。",
